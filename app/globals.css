@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0d1215;
+  --color-surface: #121a1e;
+  --color-raised: #1a2529;
+  --color-line: #263338;
+  --color-ink: #eaf0ef;
+  --color-mute: #9db0b3;
+  --color-brand: #b8267a;
+  --color-accent: #e0489f;
+  --color-plum: #5a2a3e;
+  --color-teal: #1c4d4d;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background:
+    radial-gradient(900px circle at 85% -5%, rgba(28, 77, 77, 0.35), transparent 60%),
+    radial-gradient(800px circle at 0% 100%, rgba(90, 42, 62, 0.28), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color-scheme: dark;
+}
+
+body {
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(224, 72, 159, 0.4);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Thin, tinted, glossy glass: the background stays visible through it */
+  .glass {
+    position: relative;
+    border-radius: 32px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 28%),
+      linear-gradient(135deg, rgba(63, 184, 168, 0.1) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(224, 72, 159, 0.09) 100%),
+      rgba(16, 24, 28, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    -webkit-backdrop-filter: blur(6px) saturate(160%);
+    backdrop-filter: blur(6px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 24px 70px -34px rgba(0, 0, 0, 0.6);
+  }
+  /* Faint static contour drawing behind the content of a panel.
+     Pick the drawing per panel with style={contour(n)} (see lib/contour.ts). */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: var(--contour, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.2;
+  }
+  /* Same glass, but dense enough to read long text on top of it */
+  .glass-strong {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 28%),
+      rgba(16, 24, 28, 0.88);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .glass-strong::before {
+    opacity: 0.13;
+  }
+
+  /* Static cloud artwork behind the top navigation bar */
+  .nav-clouds::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: url("/nav-clouds.webp") center / cover no-repeat;
+    opacity: 0.22;
+  }
+}
+
+/* Cursor following spotlight used by grid cards */
+.spot {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 72, 159, 0.75),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 72, 159, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spot:hover::before,
+.spot:hover::after,
+.spot:focus-visible::before,
+.spot:focus-visible::after {
+  opacity: 1;
+}
+
+/* Buttons and chips light up under the cursor. Not layered on purpose,
+   so the hover colours win over the utility classes. */
+.glow,
+.glow-solid {
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.glow:hover,
+.glow:focus-visible {
+  border-color: rgba(224, 72, 159, 0.7);
+  color: var(--color-ink);
+  background-image: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 72, 159, 0.3),
+    transparent 70%
+  );
+  box-shadow: 0 0 22px -4px rgba(224, 72, 159, 0.55),
+    inset 0 0 0 1px rgba(224, 72, 159, 0.25);
+}
+.glow-solid:hover,
+.glow-solid:focus-visible {
+  background-image: radial-gradient(
+    120px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.3),
+    transparent 70%
+  );
+  box-shadow: 0 0 30px -2px rgba(224, 72, 159, 0.8);
+}
+
+/* Faint dot grid that hints at a virtual space */
+.space-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* One orchestrated entrance for the hero */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 184, 168, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(63, 184, 168, 0); }
+}
+.live-dot {
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; opacity: 1; }
+  .live-dot { animation: none; }
+}
+
+* { scrollbar-width: thin; scrollbar-color: #2b3a40 transparent; }
