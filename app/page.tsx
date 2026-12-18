@@ -13,9 +13,7 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
-        <section className="mx-auto max-w-5xl px-4 py-12">
-          <HousePriceDemo />
-        </section>
+        <HousePriceDemo />
         <About />
         <Skills />
         <Contact />

@@ -103,9 +103,9 @@ export default function HousePriceDemo() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-12">
-      {/* Satu kotak luar untuk seluruh segment */}
-      <div className="rounded-3xl border border-white/10 bg-[#223036]/60 p-6 backdrop-blur-md md:p-8">
+    <section className="mx-auto w-full max-w-7xl px-6 py-12 md:px-10">
+      {/* Satu kotak luar glassy transparan untuk seluruh segment */}
+      <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#223036]/30 via-[#2A2B30]/20 to-[#532336]/25 p-6 shadow-2xl backdrop-blur-md md:p-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Kiri: Penjelasan proyek langsung di dalam segment (tanpa kotak dalam) */}
           <div className="space-y-5 lg:col-span-4">
@@ -165,10 +165,10 @@ export default function HousePriceDemo() {
             </div>
           </div>
 
-          {/* Kanan: Hanya bagian model yang dikotaki */}
-          <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/50 p-5 md:p-6 lg:col-span-8">
+          {/* Kanan: Satu jendela model rounded */}
+          <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/35 p-5 backdrop-blur-md md:p-6 lg:col-span-8">
             <div className="mb-4 flex items-center gap-3">
-              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-300/80">
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-300/85">
                 Property Parameters
               </span>
               <span className="h-px flex-1 bg-white/10" />
@@ -177,7 +177,7 @@ export default function HousePriceDemo() {
             <div className="grid gap-5 md:grid-cols-12">
               {/* Kontrol di dalam kotak model */}
               <div className="space-y-3.5 md:col-span-7">
-                <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-white">
                       Land Area
@@ -204,7 +204,7 @@ export default function HousePriceDemo() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-white">
                       Building Area
@@ -232,7 +232,7 @@ export default function HousePriceDemo() {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                  <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-sm font-semibold text-white">
                         Bedrooms
@@ -256,7 +256,7 @@ export default function HousePriceDemo() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                  <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                     <div className="mb-2 flex items-center justify-between">
                       <span className="text-sm font-semibold text-white">
                         Bathrooms
@@ -282,14 +282,14 @@ export default function HousePriceDemo() {
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                  <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                     <label className="mb-1.5 block text-xs text-neutral-300">
                       Neighborhood
                     </label>
                     <select
                       value={neighborhood}
                       onChange={(e) => setNeighborhood(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
+                      className="w-full rounded-xl border border-white/15 bg-[#223036]/80 px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
                     >
                       {NEIGHBORHOODS.map((n) => (
                         <option key={n.code} value={n.code}>
@@ -299,7 +299,7 @@ export default function HousePriceDemo() {
                     </select>
                   </div>
 
-                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                  <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                     <label className="mb-1.5 block text-xs text-neutral-300">
                       Kurs USD → IDR
                     </label>
@@ -309,16 +309,16 @@ export default function HousePriceDemo() {
                       step={100}
                       value={kurs}
                       onChange={(e) => setKurs(Number(e.target.value) || 0)}
-                      className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
+                      className="w-full rounded-xl border border-white/15 bg-[#223036]/80 px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
                   <span className="text-sm font-semibold text-white">
                     Central Air Conditioning
                   </span>
-                  <div className="grid grid-cols-2 rounded-xl border border-white/10 bg-[#223036] p-1">
+                  <div className="grid grid-cols-2 rounded-xl border border-white/10 bg-[#223036]/75 p-1">
                     <button
                       type="button"
                       onClick={() => setCentralAc(1)}
@@ -346,13 +346,13 @@ export default function HousePriceDemo() {
               </div>
 
               {/* Panel hasil di dalam kotak model */}
-              <div className="flex flex-col justify-between rounded-2xl border border-[#1F5454]/70 bg-gradient-to-b from-[#1F5454]/45 to-[#532336]/35 p-6 md:col-span-5">
+              <div className="flex flex-col justify-between rounded-2xl border border-[#1F5454]/60 bg-gradient-to-b from-[#1F5454]/35 to-[#532336]/30 p-6 backdrop-blur-sm md:col-span-5">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2B5D8]">
                   Estimated Property Price
                 </div>
 
                 <div className="my-10 flex flex-col items-center text-center">
-                  <div className="mb-4 rounded-xl border border-white/15 bg-[#223036]/75 px-3 py-1 text-[11px] text-neutral-100">
+                  <div className="mb-4 rounded-xl border border-white/15 bg-[#223036]/65 px-3 py-1 text-[11px] text-neutral-100">
                     Kurs: {kurs.toLocaleString("id-ID")} · Model Ames AS
                   </div>
 
