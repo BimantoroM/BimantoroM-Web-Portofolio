@@ -1,10 +1,8 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_PREDICT_API_URL ||
-  "https://bimantoromastra-git-feat-house-price-demo-bima-3c16.vercel.app/api/predict";
+const API_URL = process.env.NEXT_PUBLIC_PREDICT_API_URL || "/api/predict";
 
 const NEIGHBORHOODS = [
   "NAmes",
@@ -28,57 +26,92 @@ export default function HousePriceDemo() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handlePredict(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
+  useEffect(() => {
+    const controller = new AbortController();
 
-    try {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          land_area: landArea,
-          building_area: buildingArea,
-          bedrooms,
-          bathrooms,
-          neighborhood,
-          central_ac: centralAc,
-        }),
-      });
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      setError(null);
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(
-          typeof data?.detail === "string"
-            ? data.detail
-            : data?.detail?.error || "Gagal memanggil API prediksi"
-        );
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            land_area: landArea,
+            building_area: buildingArea,
+            bedrooms,
+            bathrooms,
+            neighborhood,
+            central_ac: centralAc,
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(
+            typeof data?.detail === "string"
+              ? data.detail
+              : data?.detail?.error || "Gagal memanggil API prediksi"
+          );
+        }
+
+        setRawPred(Number(data.predicted_price));
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError(err instanceof Error ? err.message : "Terjadi kesalahan");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
+    }, 300);
 
-      setRawPred(Number(data.predicted_price));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan");
-    } finally {
-      setLoading(false);
-    }
-  }
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [landArea, buildingArea, bedrooms, bathrooms, neighborhood, centralAc]);
 
   const estimatedUsd =
     rawPred !== null && rawPred < 25 ? Math.expm1(rawPred) : rawPred;
 
   return (
     <section className="rounded-xl border border-neutral-800 bg-neutral-950 p-6 text-neutral-100">
-      <div className="mb-5">
-        <h2 className="text-xl font-semibold">House Price Predictor (MLOps Demo)</h2>
-        <p className="text-sm text-neutral-400">
-          Terhubung ke FastAPI + scikit-learn pipeline di Vercel Serverless.
-        </p>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold">
+            House Price Predictor (MLOps Demo)
+          </h2>
+          <p className="text-sm text-neutral-400">
+            Terhubung ke FastAPI + scikit-learn pipeline di Vercel Serverless.
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-neutral-800 bg-neutral-900 px-4 py-2 text-right">
+          <div className="text-xs text-neutral-400">
+            {loading ? "Menghitung..." : "Estimasi Harga"}
+          </div>
+          <div className="text-xl font-bold text-white">
+            {estimatedUsd !== null
+              ? `$${Math.round(estimatedUsd).toLocaleString("en-US")}`
+              : "—"}
+          </div>
+          {rawPred !== null && (
+            <div className="text-[11px] text-neutral-500">
+              raw: {rawPred.toFixed(3)}
+            </div>
+          )}
+        </div>
       </div>
 
-      <form onSubmit={handlePredict} className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1 text-sm">
-          <span>Lot Area (sq ft): <strong>{landArea}</strong></span>
+          <span>
+            Lot Area (sq ft): <strong>{landArea}</strong>
+          </span>
           <input
             type="range"
             min={1500}
@@ -91,7 +124,9 @@ export default function HousePriceDemo() {
         </label>
 
         <label className="space-y-1 text-sm">
-          <span>Building Area / GrLivArea: <strong>{buildingArea}</strong></span>
+          <span>
+            Building Area / GrLivArea: <strong>{buildingArea}</strong>
+          </span>
           <input
             type="range"
             min={500}
@@ -104,7 +139,9 @@ export default function HousePriceDemo() {
         </label>
 
         <label className="space-y-1 text-sm">
-          <span>Bedrooms: <strong>{bedrooms}</strong></span>
+          <span>
+            Bedrooms: <strong>{bedrooms}</strong>
+          </span>
           <input
             type="range"
             min={1}
@@ -117,7 +154,9 @@ export default function HousePriceDemo() {
         </label>
 
         <label className="space-y-1 text-sm">
-          <span>Bathrooms: <strong>{bathrooms}</strong></span>
+          <span>
+            Bathrooms: <strong>{bathrooms}</strong>
+          </span>
           <input
             type="range"
             min={1}
@@ -152,28 +191,7 @@ export default function HousePriceDemo() {
           />
           <span>Central AC</span>
         </label>
-
-        <div className="sm:col-span-2 flex items-center gap-4 pt-2">
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-black disabled:opacity-50"
-          >
-            {loading ? "Predicting..." : "Run Prediction"}
-          </button>
-
-          {estimatedUsd !== null && (
-            <div className="text-sm">
-              Estimasi: <strong>${Math.round(estimatedUsd).toLocaleString("en-US")}</strong>
-              {rawPred !== null && (
-                <span className="ml-2 text-xs text-neutral-400">
-                  (raw: {rawPred.toFixed(3)})
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-      </form>
+      </div>
 
       {error && (
         <p className="mt-4 rounded border border-red-800 bg-red-950/60 p-3 text-sm text-red-300">
