@@ -104,21 +104,22 @@ export default function HousePriceDemo() {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-12">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Kiri: Judul + Penjelasan Singkat Project */}
-        <div className="space-y-5 lg:col-span-4">
-          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
-            House price prediction (DEMO)
-          </h2>
+      {/* Satu kotak luar untuk seluruh segment */}
+      <div className="rounded-3xl border border-white/10 bg-[#223036]/60 p-6 backdrop-blur-md md:p-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          {/* Kiri: Penjelasan proyek langsung di dalam segment (tanpa kotak dalam) */}
+          <div className="space-y-5 lg:col-span-4">
+            <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+              House price prediction (DEMO)
+            </h2>
 
-          <div className="rounded-3xl border border-white/10 bg-[#223036]/60 p-6 text-sm text-neutral-200 backdrop-blur-md">
-            <p className="leading-relaxed text-neutral-200/90">
+            <p className="text-sm leading-relaxed text-neutral-200/90">
               An end-to-end MLOps demo serving a 79-feature Ames Housing
               scikit-learn pipeline through FastAPI on Vercel, mapped from
               compact property sliders in real time.
             </p>
 
-            <div className="mt-5">
+            <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E59BC6]">
                 What I built
               </h3>
@@ -147,7 +148,7 @@ export default function HousePriceDemo() {
               </ul>
             </div>
 
-            <div className="mt-5">
+            <div>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[#E59BC6]">
                 Tools
               </h3>
@@ -163,251 +164,246 @@ export default function HousePriceDemo() {
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Kanan: Satu Jendela Model Rounded */}
-        <div className="rounded-3xl border border-white/10 bg-[#223036]/60 p-6 backdrop-blur-md lg:col-span-8">
-          <div className="mb-5">
-            <h3 className="text-xl font-bold text-white">
-              House Prices Prediction
-            </h3>
-            <div className="mt-2 flex items-center gap-3">
+          {/* Kanan: Hanya bagian model yang dikotaki */}
+          <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/50 p-5 md:p-6 lg:col-span-8">
+            <div className="mb-4 flex items-center gap-3">
               <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-300/80">
                 Property Parameters
               </span>
               <span className="h-px flex-1 bg-white/10" />
             </div>
-          </div>
 
-          <div className="grid gap-5 md:grid-cols-12">
-            {/* Kontrol di dalam jendela */}
-            <div className="space-y-3.5 md:col-span-7">
-              <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-white">
-                    Land Area
-                  </span>
-                  <div className="flex items-center gap-1.5 rounded-lg border border-[#C43B8B]/35 bg-[#532336]/45 px-2.5 py-1 text-xs">
-                    <span className="font-semibold text-[#F2B5D8]">
-                      {landAreaM2}
-                    </span>
-                    <span className="text-neutral-300">m²</span>
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={20}
-                  max={500}
-                  step={5}
-                  value={landAreaM2}
-                  onChange={(e) => setLandAreaM2(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-[#C43B8B]"
-                />
-                <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
-                  <span>20 m²</span>
-                  <span>500 m²</span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-white">
-                    Building Area
-                  </span>
-                  <div className="flex items-center gap-1.5 rounded-lg border border-[#C43B8B]/35 bg-[#532336]/45 px-2.5 py-1 text-xs">
-                    <span className="font-semibold text-[#F2B5D8]">
-                      {buildingAreaM2}
-                    </span>
-                    <span className="text-neutral-300">m²</span>
-                  </div>
-                </div>
-                <input
-                  type="range"
-                  min={20}
-                  max={600}
-                  step={5}
-                  value={buildingAreaM2}
-                  onChange={(e) => setBuildingAreaM2(Number(e.target.value))}
-                  className="w-full cursor-pointer accent-[#C43B8B]"
-                />
-                <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
-                  <span>20 m²</span>
-                  <span>600 m²</span>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-5 md:grid-cols-12">
+              {/* Kontrol di dalam kotak model */}
+              <div className="space-y-3.5 md:col-span-7">
                 <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-white">
-                      Bedrooms
+                      Land Area
                     </span>
-                    <span className="text-sm font-semibold text-[#F2B5D8]">
-                      {bedrooms}
-                    </span>
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#C43B8B]/35 bg-[#532336]/45 px-2.5 py-1 text-xs">
+                      <span className="font-semibold text-[#F2B5D8]">
+                        {landAreaM2}
+                      </span>
+                      <span className="text-neutral-300">m²</span>
+                    </div>
                   </div>
                   <input
                     type="range"
-                    min={1}
-                    max={6}
-                    step={1}
-                    value={bedrooms}
-                    onChange={(e) => setBedrooms(Number(e.target.value))}
+                    min={20}
+                    max={500}
+                    step={5}
+                    value={landAreaM2}
+                    onChange={(e) => setLandAreaM2(Number(e.target.value))}
                     className="w-full cursor-pointer accent-[#C43B8B]"
                   />
                   <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
-                    <span>Min</span>
-                    <span>Max</span>
+                    <span>20 m²</span>
+                    <span>500 m²</span>
                   </div>
                 </div>
 
                 <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-sm font-semibold text-white">
-                      Bathrooms
+                      Building Area
                     </span>
-                    <span className="text-sm font-semibold text-[#F2B5D8]">
-                      {bathrooms}
-                    </span>
+                    <div className="flex items-center gap-1.5 rounded-lg border border-[#C43B8B]/35 bg-[#532336]/45 px-2.5 py-1 text-xs">
+                      <span className="font-semibold text-[#F2B5D8]">
+                        {buildingAreaM2}
+                      </span>
+                      <span className="text-neutral-300">m²</span>
+                    </div>
                   </div>
                   <input
                     type="range"
-                    min={1}
-                    max={4}
-                    step={1}
-                    value={bathrooms}
-                    onChange={(e) => setBathrooms(Number(e.target.value))}
+                    min={20}
+                    max={600}
+                    step={5}
+                    value={buildingAreaM2}
+                    onChange={(e) => setBuildingAreaM2(Number(e.target.value))}
                     className="w-full cursor-pointer accent-[#C43B8B]"
                   />
                   <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
-                    <span>Min</span>
-                    <span>Max</span>
+                    <span>20 m²</span>
+                    <span>600 m²</span>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-sm font-semibold text-white">
+                        Bedrooms
+                      </span>
+                      <span className="text-sm font-semibold text-[#F2B5D8]">
+                        {bedrooms}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={6}
+                      step={1}
+                      value={bedrooms}
+                      onChange={(e) => setBedrooms(Number(e.target.value))}
+                      className="w-full cursor-pointer accent-[#C43B8B]"
+                    />
+                    <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
+                      <span>Min</span>
+                      <span>Max</span>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-sm font-semibold text-white">
+                        Bathrooms
+                      </span>
+                      <span className="text-sm font-semibold text-[#F2B5D8]">
+                        {bathrooms}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1}
+                      max={4}
+                      step={1}
+                      value={bathrooms}
+                      onChange={(e) => setBathrooms(Number(e.target.value))}
+                      className="w-full cursor-pointer accent-[#C43B8B]"
+                    />
+                    <div className="mt-1 flex justify-between text-[11px] text-neutral-400">
+                      <span>Min</span>
+                      <span>Max</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                    <label className="mb-1.5 block text-xs text-neutral-300">
+                      Neighborhood
+                    </label>
+                    <select
+                      value={neighborhood}
+                      onChange={(e) => setNeighborhood(e.target.value)}
+                      className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
+                    >
+                      {NEIGHBORHOODS.map((n) => (
+                        <option key={n.code} value={n.code}>
+                          {n.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                    <label className="mb-1.5 block text-xs text-neutral-300">
+                      Kurs USD → IDR
+                    </label>
+                    <input
+                      type="number"
+                      min={1000}
+                      step={100}
+                      value={kurs}
+                      onChange={(e) => setKurs(Number(e.target.value) || 0)}
+                      className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
+                  <span className="text-sm font-semibold text-white">
+                    Central Air Conditioning
+                  </span>
+                  <div className="grid grid-cols-2 rounded-xl border border-white/10 bg-[#223036] p-1">
+                    <button
+                      type="button"
+                      onClick={() => setCentralAc(1)}
+                      className={`rounded-lg px-5 py-1.5 text-xs font-semibold transition ${
+                        centralAc === 1
+                          ? "bg-[#B8297A] text-white shadow-sm"
+                          : "text-neutral-300 hover:text-white"
+                      }`}
+                    >
+                      Yes
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCentralAc(0)}
+                      className={`rounded-lg px-5 py-1.5 text-xs font-semibold transition ${
+                        centralAc === 0
+                          ? "bg-[#B8297A] text-white shadow-sm"
+                          : "text-neutral-300 hover:text-white"
+                      }`}
+                    >
+                      No
+                    </button>
                   </div>
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
-                  <label className="mb-1.5 block text-xs text-neutral-300">
-                    Neighborhood
-                  </label>
-                  <select
-                    value={neighborhood}
-                    onChange={(e) => setNeighborhood(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
-                  >
-                    {NEIGHBORHOODS.map((n) => (
-                      <option key={n.code} value={n.code}>
-                        {n.label}
-                      </option>
-                    ))}
-                  </select>
+              {/* Panel hasil di dalam kotak model */}
+              <div className="flex flex-col justify-between rounded-2xl border border-[#1F5454]/70 bg-gradient-to-b from-[#1F5454]/45 to-[#532336]/35 p-6 md:col-span-5">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2B5D8]">
+                  Estimated Property Price
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
-                  <label className="mb-1.5 block text-xs text-neutral-300">
-                    Kurs USD → IDR
-                  </label>
-                  <input
-                    type="number"
-                    min={1000}
-                    step={100}
-                    value={kurs}
-                    onChange={(e) => setKurs(Number(e.target.value) || 0)}
-                    className="w-full rounded-xl border border-white/15 bg-[#223036] px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#2A2B30]/65 p-4">
-                <span className="text-sm font-semibold text-white">
-                  Central Air Conditioning
-                </span>
-                <div className="grid grid-cols-2 rounded-xl border border-white/10 bg-[#223036] p-1">
-                  <button
-                    type="button"
-                    onClick={() => setCentralAc(1)}
-                    className={`rounded-lg px-5 py-1.5 text-xs font-semibold transition ${
-                      centralAc === 1
-                        ? "bg-[#B8297A] text-white shadow-sm"
-                        : "text-neutral-300 hover:text-white"
-                    }`}
-                  >
-                    Yes
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCentralAc(0)}
-                    className={`rounded-lg px-5 py-1.5 text-xs font-semibold transition ${
-                      centralAc === 0
-                        ? "bg-[#B8297A] text-white shadow-sm"
-                        : "text-neutral-300 hover:text-white"
-                    }`}
-                  >
-                    No
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Panel hasil di dalam jendela yang sama */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[#1F5454]/70 bg-gradient-to-b from-[#1F5454]/45 to-[#532336]/35 p-6 md:col-span-5">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F2B5D8]">
-                Estimated Property Price
-              </div>
-
-              <div className="my-10 flex flex-col items-center text-center">
-                <div className="mb-4 rounded-xl border border-white/15 bg-[#223036]/75 px-3 py-1 text-[11px] text-neutral-100">
-                  Kurs: {kurs.toLocaleString("id-ID")} · Model Ames AS
-                </div>
-
-                {loading ? (
-                  <div className="text-2xl font-semibold text-[#F2B5D8]">
-                    Counting...
+                <div className="my-10 flex flex-col items-center text-center">
+                  <div className="mb-4 rounded-xl border border-white/15 bg-[#223036]/75 px-3 py-1 text-[11px] text-neutral-100">
+                    Kurs: {kurs.toLocaleString("id-ID")} · Model Ames AS
                   </div>
-                ) : estimatedIdr !== null && estimatedUsd !== null ? (
-                  <>
-                    <div className="text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
-                      {formatRupiahShort(estimatedIdr)}
-                    </div>
-                    <div className="mt-3 text-xs text-neutral-200/85">
-                      US$ {Math.round(estimatedUsd).toLocaleString("en-US")} = Rp{" "}
-                      {Math.round(estimatedIdr).toLocaleString("id-ID")}
-                    </div>
-                  </>
-                ) : (
-                  <div className="text-4xl font-bold text-neutral-400">—</div>
-                )}
 
-                {error && (
-                  <p className="mt-4 rounded-xl border border-[#B8297A]/50 bg-[#532336]/75 px-3 py-2 text-xs text-white">
-                    {error}
-                  </p>
-                )}
-              </div>
+                  {loading ? (
+                    <div className="text-2xl font-semibold text-[#F2B5D8]">
+                      Counting...
+                    </div>
+                  ) : estimatedIdr !== null && estimatedUsd !== null ? (
+                    <>
+                      <div className="text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
+                        {formatRupiahShort(estimatedIdr)}
+                      </div>
+                      <div className="mt-3 text-xs text-neutral-200/85">
+                        US$ {Math.round(estimatedUsd).toLocaleString("en-US")} = Rp{" "}
+                        {Math.round(estimatedIdr).toLocaleString("id-ID")}
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-4xl font-bold text-neutral-400">—</div>
+                  )}
 
-              <div className="flex items-center justify-between border-t border-white/15 pt-3.5 text-xs text-neutral-200/80">
-                <span>
-                  Area:{" "}
-                  <strong className="text-white">
-                    {buildingAreaSqft.toLocaleString("en-US")} sqft
-                  </strong>
-                </span>
-                <span>
-                  Lokasi: <strong className="text-white">{neighborhood}</strong>
-                </span>
+                  {error && (
+                    <p className="mt-4 rounded-xl border border-[#B8297A]/50 bg-[#532336]/75 px-3 py-2 text-xs text-white">
+                      {error}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/15 pt-3.5 text-xs text-neutral-200/80">
+                  <span>
+                    Area:{" "}
+                    <strong className="text-white">
+                      {buildingAreaSqft.toLocaleString("en-US")} sqft
+                    </strong>
+                  </span>
+                  <span>
+                    Lokasi: <strong className="text-white">{neighborhood}</strong>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-neutral-300/85">
-            <span>Feature Importance:</span>
-            <span className="rounded-lg border border-[#1F5454]/70 bg-[#1F5454]/35 px-2.5 py-1 text-white">
-              Ames, US Dataset
-            </span>
-            <span className="rounded-lg border border-[#B8297A]/45 bg-[#532336]/45 px-2.5 py-1 text-[#F2B5D8]">
-              Inference: Live
-            </span>
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-neutral-300/85">
+              <span>Feature Importance:</span>
+              <span className="rounded-lg border border-[#1F5454]/70 bg-[#1F5454]/35 px-2.5 py-1 text-white">
+                Ames, US Dataset
+              </span>
+              <span className="rounded-lg border border-[#B8297A]/45 bg-[#532336]/45 px-2.5 py-1 text-[#F2B5D8]">
+                Inference: Live
+              </span>
+            </div>
           </div>
         </div>
       </div>
