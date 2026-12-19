@@ -26,6 +26,18 @@ html {
   color-scheme: dark;
 }
 
+/* One shared gap between every panel on the page.
+   Each section pads half of it on top and bottom, so two sections touching
+   add up to exactly this value. Panels stacked inside one section use it directly. */
+:root {
+  --panel-gap: 2.5rem;
+}
+@media (max-width: 640px) {
+  :root {
+    --panel-gap: 1.5rem;
+  }
+}
+
 body {
   background: transparent;
   color: var(--color-ink);

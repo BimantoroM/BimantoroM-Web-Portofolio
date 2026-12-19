@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 
@@ -88,8 +88,14 @@ export default function HousePriceDemo() {
     };
   }, [landAreaSqft, buildingAreaSqft, bedrooms, bathrooms, neighborhood, centralAc]);
 
-  const estimatedUsd =
-    rawPred !== null ? (rawPred < 25 ? Math.expm1(rawPred) : rawPred) : null;
+  const resolveEstimatedUsd = (prediction: number | null): number | null => {
+    if (prediction === null) {
+      return null;
+    }
+    return prediction < 25 ? Math.expm1(prediction) : prediction;
+  };
+
+  const estimatedUsd = resolveEstimatedUsd(rawPred);
   const estimatedIdr = estimatedUsd !== null ? estimatedUsd * kurs : null;
 
   const formatRupiahShort = (val: number) => {
@@ -103,9 +109,9 @@ export default function HousePriceDemo() {
   };
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-6 py-12 md:px-10">
+    <section className="mx-auto w-full max-w-7xl px-6 py-[calc(var(--panel-gap)/2)]">
       {/* Satu kotak luar glassy transparan untuk seluruh segment */}
-      <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#223036]/30 via-[#2A2B30]/20 to-[#532336]/25 p-6 shadow-2xl backdrop-blur-md md:p-8">
+      <div className="glass p-6 sm:p-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Kiri: Penjelasan proyek langsung di dalam segment (tanpa kotak dalam) */}
           <div className="space-y-5 lg:col-span-4">
@@ -283,10 +289,14 @@ export default function HousePriceDemo() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
-                    <label className="mb-1.5 block text-xs text-neutral-300">
+                    <label
+                      htmlFor="house-neighborhood"
+                      className="mb-1.5 block text-xs text-neutral-300"
+                    >
                       Neighborhood
                     </label>
                     <select
+                      id="house-neighborhood"
                       value={neighborhood}
                       onChange={(e) => setNeighborhood(e.target.value)}
                       className="w-full rounded-xl border border-white/15 bg-[#223036]/80 px-3 py-2 text-xs text-white outline-none focus:border-[#C43B8B]"
@@ -300,10 +310,14 @@ export default function HousePriceDemo() {
                   </div>
 
                   <div className="rounded-2xl border border-white/10 bg-[#223036]/45 p-4 backdrop-blur-sm">
-                    <label className="mb-1.5 block text-xs text-neutral-300">
+                    <label
+                      htmlFor="house-kurs"
+                      className="mb-1.5 block text-xs text-neutral-300"
+                    >
                       Kurs USD → IDR
                     </label>
                     <input
+                      id="house-kurs"
                       type="number"
                       min={1000}
                       step={100}
@@ -356,23 +370,31 @@ export default function HousePriceDemo() {
                     Kurs: {kurs.toLocaleString("id-ID")} · Model Ames AS
                   </div>
 
-                  {loading ? (
-                    <div className="text-2xl font-semibold text-[#F2B5D8]">
-                      Counting...
-                    </div>
-                  ) : estimatedIdr !== null && estimatedUsd !== null ? (
-                    <>
-                      <div className="text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
-                        {formatRupiahShort(estimatedIdr)}
-                      </div>
-                      <div className="mt-3 text-xs text-neutral-200/85">
-                        US$ {Math.round(estimatedUsd).toLocaleString("en-US")} = Rp{" "}
-                        {Math.round(estimatedIdr).toLocaleString("id-ID")}
-                      </div>
-                    </>
-                  ) : (
-                    <div className="text-4xl font-bold text-neutral-400">—</div>
-                  )}
+                  {(() => {
+                    if (loading) {
+                      return (
+                        <div className="text-2xl font-semibold text-[#F2B5D8]">
+                          Counting...
+                        </div>
+                      );
+                    }
+                    if (estimatedIdr !== null && estimatedUsd !== null) {
+                      return (
+                        <>
+                          <div className="text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
+                            {formatRupiahShort(estimatedIdr)}
+                          </div>
+                          <div className="mt-3 text-xs text-neutral-200/85">
+                            US$ {Math.round(estimatedUsd).toLocaleString("en-US")} = Rp{" "}
+                            {Math.round(estimatedIdr).toLocaleString("id-ID")}
+                          </div>
+                        </>
+                      );
+                    }
+                    return (
+                      <div className="text-4xl font-bold text-neutral-400">—</div>
+                    );
+                  })()}
 
                   {error && (
                     <p className="mt-4 rounded-xl border border-[#B8297A]/50 bg-[#532336]/75 px-3 py-2 text-xs text-white">
