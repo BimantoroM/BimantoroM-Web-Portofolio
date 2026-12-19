@@ -4,7 +4,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-7xl scroll-mt-20 space-y-6 px-6 py-16"
+      className="mx-auto max-w-7xl scroll-mt-20 space-y-[var(--panel-gap)] px-6 py-[calc(var(--panel-gap)/2)]"
     >
       <div className="glass p-8 sm:p-10">
         <h2 className="font-display text-6xl font-semibold uppercase leading-none tracking-[0.01em] sm:text-7xl lg:text-8xl">

@@ -19,8 +19,8 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-16">
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <section id="about" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-[calc(var(--panel-gap)/2)]">
+      <div className="grid gap-[var(--panel-gap)] lg:grid-cols-[1.1fr_1fr]">
         <div className="glass p-8 sm:p-10">
           <h2 className="font-display text-6xl font-semibold uppercase leading-none tracking-[0.01em] sm:text-7xl lg:text-8xl">
             How I work

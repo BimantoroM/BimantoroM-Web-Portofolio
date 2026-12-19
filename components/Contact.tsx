@@ -47,7 +47,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-6 pb-16 pt-16">
+    <section id="contact" className="mx-auto max-w-7xl scroll-mt-20 px-6 pb-16 pt-[calc(var(--panel-gap)/2)]">
       <div className="glass px-8 py-16 sm:px-14">
         <h2 className="max-w-3xl font-display text-6xl font-semibold uppercase leading-[0.95] tracking-[0.01em] sm:text-7xl">
           Open to data science, analytics and machine learning roles

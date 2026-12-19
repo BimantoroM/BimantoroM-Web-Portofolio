@@ -72,7 +72,7 @@ export default function Projects() {
   const hiddenSlug = open && !revealed ? open.project.slug : null;
 
   return (
-    <section id="work" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-16">
+    <section id="work" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-[calc(var(--panel-gap)/2)]">
       <div className="glass p-6 sm:p-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
